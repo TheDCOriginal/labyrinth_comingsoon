@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Labyrinth — Luxurious Loader Showcase</title>
+    
+    <!-- Load Overpass and Inter Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@200;300;400;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #070708;
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.5);
+            --accent-gold: #d4af37;
+            --amber-glow: rgba(230, 92, 0, 0.15);
+            --font-heading: 'Overpass', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100%;
+            min-height: 100vh;
+            background-color: var(--bg-color);
+            font-family: var(--font-body);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Ambient background lighting */
+        .ambient-lighting {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80vw;
+            height: 80vh;
+            background: radial-gradient(circle, var(--amber-glow) 0%, rgba(7, 7, 8, 0) 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .subtitle {
+            font-family: var(--font-heading);
+            font-size: 0.8rem;
+            font-weight: 300;
+            letter-spacing: 0.4em;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-family: var(--font-heading);
+            font-weight: 200;
+            font-size: 2.2rem;
+            letter-spacing: 0.15em;
+            color: var(--text-primary);
+        }
+
+        /* Showcase Grid */
+        .showcase-container {
+            width: 100%;
+            max-width: 900px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        @media (max-width: 768px) {
+            .showcase-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            aspect-ratio: 1;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .card:hover {
+            border-color: rgba(212, 175, 55, 0.25);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            transform: translateY(-4px);
+        }
+
+        .logo-box {
+            width: 260px;
+            height: 260px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .logo-static {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            /* Invert because raw PNG logo is white, matches standard display */
+            filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.5));
+        }
+
+        .card-label {
+            font-family: var(--font-heading);
+            font-size: 0.9rem;
+            font-weight: 300;
+            letter-spacing: 0.2em;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            margin-top: 30px;
+        }
+
+        .card:hover .card-label {
+            color: var(--text-primary);
+        }
+
+        /* Description footer */
+        footer {
+            max-width: 600px;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        footer strong {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .highlight-bar {
+            width: 40px;
+            height: 1px;
+            background-color: var(--accent-gold);
+            margin: 20px auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="ambient-lighting"></div>
+
+    <header>
+        <span class="subtitle">Labyrinth Luxury Identity</span>
+        <h1>Concentric Loading Animation</h1>
+    </header>
+
+    <main class="showcase-container">
+        <!-- Static Logo Card -->
+        <div class="card">
+            <div class="logo-box">
+                <img src="Labyrinth Transparent.png" alt="Labyrinth Static Logo" class="logo-static">
+            </div>
+            <span class="card-label">Static Logo</span>
+        </div>
+
+        <!-- Animated SVG Loader Card -->
+        <div class="card">
+            <div class="logo-box">
+                <!-- Embed animated SVG directly -->
+                <object type="image/svg+xml" data="labyrinth-loader.svg" style="width: 100%; height: 100%;"></object>
+            </div>
+            <span class="card-label">Liquid Gold Loader</span>
+        </div>
+    </main>
+
+    <footer>
+        <p>Warm golden energy emerges symmetrically from the bottom-most tangent point and flows upward through the concentric rings, converging toward the inner circle. At the peak, the center circle glows brightest, emitting a cinematic ambient bloom.</p>
+        <div class="highlight-bar"></div>
+        <p>Designed as a self-contained SVG using pure CSS keyframe animations. Highly compatible and optimized for premium luxury web experiences.</p>
+    </footer>
+</body>
+</html>

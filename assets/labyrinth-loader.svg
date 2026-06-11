@@ -1,0 +1,299 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-150 -150 800 800" width="100%" height="100%">
+  <defs>
+    <!-- Reflective 3D Gold Filter (Soft) -->
+    <filter id="gold-reflective-soft" x="-50%" y="-50%" width="200%" height="200%">
+      <!-- Generate height map/bump map from the source path's transparency channel -->
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2.0" result="bump" />
+      
+      <!-- Apply specular lighting to create metallic reflection highlights -->
+      <!-- surfaceScale="5.0" creates smooth, slightly rounded 3D emboss -->
+      <!-- specularExponent="42" creates polished, shiny metallic highlight -->
+      <!-- We animate the azimuth of the light source to make reflection highlights shimmer dynamically -->
+      <feSpecularLighting in="bump" surfaceScale="5.0" specularConstant="1.8" specularExponent="42" lighting-color="#fff8db" result="specular">
+        <feDistantLight azimuth="225" elevation="55">
+          <animate attributeName="azimuth" values="0;360" dur="5.6s" repeatCount="indefinite" />
+        </feDistantLight>
+      </feSpecularLighting>
+      
+      <!-- Mask highlights strictly to the shape of the stroke -->
+      <feComposite in="specular" in2="SourceAlpha" operator="in" result="highlight" />
+      
+      <!-- Blend the metallic highlight on top of the original gold gradient stroke using arithmetic add -->
+      <feComposite in="SourceGraphic" in2="highlight" operator="arithmetic" k2="1" k3="1.2" result="litGraphic" />
+      
+      <!-- Create a luxury golden bloom glow around the metallic stroke -->
+      <feGaussianBlur in="litGraphic" stdDeviation="8" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="litGraphic" />
+      </feMerge>
+    </filter>
+    
+    <!-- Reflective 3D Gold Filter (Intense) -->
+    <filter id="gold-reflective-intense" x="-100%" y="-100%" width="300%" height="300%">
+      <!-- Generate height map/bump map -->
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2.4" result="bump" />
+      
+      <!-- Higher specularConstant and surfaceScale for an extremely brilliant reflection -->
+      <!-- Specular light azimuth rotates in the opposite direction for counter-movement shimmer -->
+      <feSpecularLighting in="bump" surfaceScale="6.0" specularConstant="2.4" specularExponent="48" lighting-color="#ffffff" result="specular">
+        <feDistantLight azimuth="135" elevation="50">
+          <animate attributeName="azimuth" values="360;0" dur="5.6s" repeatCount="indefinite" />
+        </feDistantLight>
+      </feSpecularLighting>
+      
+      <!-- Mask highlights -->
+      <feComposite in="specular" in2="SourceAlpha" operator="in" result="highlight" />
+      
+      <!-- Blend highlight -->
+      <feComposite in="SourceGraphic" in2="highlight" operator="arithmetic" k2="1" k3="1.5" result="litGraphic" />
+      
+      <!-- Intense multi-stage bloom for high cinematic impact -->
+      <feGaussianBlur in="litGraphic" stdDeviation="14" result="blur1" />
+      <feGaussianBlur in="litGraphic" stdDeviation="35" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="litGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- Rich High-Contrast Polished Gold Gradient representing reflective metal -->
+    <!-- 8-stop configuration: shadow, satin, polished gold, white glints, champagne tones -->
+    <linearGradient id="liquid-gold" x1="20%" y1="100%" x2="80%" y2="0%">
+      <stop offset="0%" stop-color="#3d2305" stop-opacity="1" />    <!-- Deepest rich bronze/black shadow -->
+      <stop offset="12%" stop-color="#8c6221" stop-opacity="1" />   <!-- Deep warm bronze gold -->
+      <stop offset="25%" stop-color="#d4af37" stop-opacity="1" />   <!-- Polished 18k yellow gold -->
+      <stop offset="38%" stop-color="#ffd966" stop-opacity="1" />   <!-- Bright gold midtone -->
+      <stop offset="50%" stop-color="#ffe699" stop-opacity="1" />   <!-- Polished champagne gold highlight reflection -->
+      <stop offset="62%" stop-color="#ffd966" stop-opacity="1" />   <!-- Bright gold midtone -->
+      <stop offset="75%" stop-color="#d4af37" stop-opacity="1" />   <!-- Polished 18k yellow gold -->
+      <stop offset="88%" stop-color="#8c6221" stop-opacity="1" />   <!-- Deep warm bronze gold -->
+      <stop offset="100%" stop-color="#3d2305" stop-opacity="1" />  <!-- Deepest rich bronze shadow -->
+    </linearGradient>
+
+    <!-- Radial gradient for the strong center pulse backlight bloom -->
+    <radialGradient id="bloom-radial" cx="50%" cy="74%" r="40%">
+      <stop offset="0%" stop-color="#fff0b3" stop-opacity="0.9" />   <!-- Soft white-gold center core -->
+      <stop offset="35%" stop-color="#ffd700" stop-opacity="0.65" /> <!-- Saturated intense gold -->
+      <stop offset="65%" stop-color="#ff9900" stop-opacity="0.25" /> <!-- Deep orange-gold border -->
+      <stop offset="100%" stop-color="#ff5500" stop-opacity="0" />   <!-- Fade to black -->
+    </radialGradient>
+  </defs>
+
+  <style>
+    /* Base style rules */
+    .bg-outline {
+      fill: none;
+      stroke: rgba(212, 175, 55, 0.14); /* Static luxury gold outline */
+      stroke-width: 3.5;
+    }
+    
+    .glow-energy {
+      fill: none;
+      stroke: url(#liquid-gold);
+      stroke-width: 4.5;
+      stroke-linecap: round;
+      filter: url(#gold-reflective-soft);
+      opacity: 0;
+    }
+
+    .glow-energy-intense {
+      fill: none;
+      stroke: url(#liquid-gold);
+      stroke-width: 5.5;
+      stroke-linecap: round;
+      filter: url(#gold-reflective-intense);
+      opacity: 0;
+    }
+
+    /* Outer Circle Animation - triggered immediately on SVG load */
+    .outer-l {
+      stroke-dasharray: 628.3;
+      stroke-dashoffset: 628.3;
+      animation: flow-left-outer 4.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+    .outer-r {
+      stroke-dasharray: 628.3;
+      stroke-dashoffset: 628.3;
+      animation: flow-right-outer 4.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+
+    @keyframes flow-left-outer {
+      0% {
+        stroke-dashoffset: 628.3;
+        opacity: 0;
+      }
+      8% {
+        opacity: 0.45;
+      }
+      38% {
+        stroke-dashoffset: 0;
+        opacity: 0.95;
+      }
+      100% {
+        stroke-dashoffset: 0;
+        opacity: 0.95;
+      }
+    }
+    @keyframes flow-right-outer {
+      0% {
+        stroke-dashoffset: 628.3;
+        opacity: 0;
+      }
+      8% {
+        opacity: 0.45;
+      }
+      38% {
+        stroke-dashoffset: 0;
+        opacity: 0.95;
+      }
+      100% {
+        stroke-dashoffset: 0;
+        opacity: 0.95;
+      }
+    }
+
+    /* Middle Circle Animation (Flow starts after outer reaches ~25%) */
+    .middle-l {
+      stroke-dasharray: 439.8;
+      stroke-dashoffset: 439.8;
+      animation: flow-left-middle 4.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+    .middle-r {
+      stroke-dasharray: 439.8;
+      stroke-dashoffset: 439.8;
+      animation: flow-right-middle 4.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+
+    @keyframes flow-left-middle {
+      0%, 12% {
+        stroke-dashoffset: 439.8;
+        opacity: 0;
+      }
+      20% {
+        opacity: 0.45;
+      }
+      50% {
+        stroke-dashoffset: 0;
+        opacity: 1;
+      }
+      100% {
+        stroke-dashoffset: 0;
+        opacity: 1;
+      }
+    }
+    @keyframes flow-right-middle {
+      0%, 12% {
+        stroke-dashoffset: 439.8;
+        opacity: 0;
+      }
+      20% {
+        opacity: 0.45;
+      }
+      50% {
+        stroke-dashoffset: 0;
+        opacity: 1;
+      }
+      100% {
+        stroke-dashoffset: 0;
+        opacity: 1;
+      }
+    }
+
+    /* Inner Circle Animation (Flow starts after middle reaches ~25%, glows brightest) */
+    .inner-l {
+      stroke-dasharray: 251.3;
+      stroke-dashoffset: 251.3;
+      animation: flow-left-inner 4.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+    .inner-r {
+      stroke-dasharray: 251.3;
+      stroke-dashoffset: 251.3;
+      animation: flow-right-inner 4.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+
+    @keyframes flow-left-inner {
+      0%, 24% {
+        stroke-dashoffset: 251.3;
+        opacity: 0;
+      }
+      32% {
+        opacity: 0.5;
+      }
+      62% {
+        stroke-dashoffset: 0;
+        opacity: 1;
+      }
+      100% {
+        stroke-dashoffset: 0;
+        opacity: 1;
+      }
+    }
+    @keyframes flow-right-inner {
+      0%, 24% {
+        stroke-dashoffset: 251.3;
+        opacity: 0;
+      }
+      32% {
+        opacity: 0.5;
+      }
+      62% {
+        stroke-dashoffset: 0;
+        opacity: 1;
+      }
+      100% {
+        stroke-dashoffset: 0;
+        opacity: 1;
+      }
+    }
+
+    /* Soft Central Ambient Bloom Pulse (converges to the inner circle) */
+    .bloom-pulse {
+      fill: url(#bloom-radial);
+      opacity: 0;
+      animation: center-bloom 4.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+
+    @keyframes center-bloom {
+      0%, 30% {
+        opacity: 0;
+        transform: scale(0.6);
+        transform-origin: 250px 370px;
+      }
+      62% {
+        opacity: 0.5;
+        transform: scale(1.0);
+        transform-origin: 250px 370px;
+      }
+      82% {
+        opacity: 1.0;
+        transform: scale(1.4); /* Swells out behind the logo concentric paths */
+        transform-origin: 250px 370px;
+      }
+      100% {
+        opacity: 1.0;
+        transform: scale(1.3);
+        transform-origin: 250px 370px;
+      }
+    }
+  </style>
+
+  <!-- 1. Ambient Radial Bloom behind the Inner Circle -->
+  <circle class="bloom-pulse" cx="250" cy="370" r="140" />
+
+
+
+  <!-- 3. Symmetrical Liquid Light Flow Paths (emerges from bottom center) -->
+  <!-- Outer concentric circle -->
+  <path class="glow-energy outer-l" d="M 250 450 A 200 200 0 0 0 250 50" />
+  <path class="glow-energy outer-r" d="M 250 450 A 200 200 0 0 1 250 50" />
+
+  <!-- Middle concentric circle -->
+  <path class="glow-energy middle-l" d="M 250 450 A 140 140 0 0 0 250 170" />
+  <path class="glow-energy middle-r" d="M 250 450 A 140 140 0 0 1 250 170" />
+
+  <!-- Inner circle (intense bloom and thicker stroke) -->
+  <path class="glow-energy-intense inner-l" d="M 250 450 A 80 80 0 0 0 250 290" />
+  <path class="glow-energy-intense inner-r" d="M 250 450 A 80 80 0 0 1 250 290" />
+</svg>

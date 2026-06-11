@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flowing Soon — Labyrinth</title>
+    <meta name="description" content="Flowing Soon. An immersive 3D experience by Labyrinth.">
+    
+    <!-- Preconnect to Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Load Overpass font as a high-quality open-source alternative to Interstate -->
+    <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@200;300;400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Three.js Library via CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+</head>
+<body>
+    <!-- Ambient Music Background Audio -->
+    <audio id="bg-music" src="assets/tunetank-meditation-music-347818.mp3" preload="auto" loop autoplay></audio>
+
+    <!-- Premium Loader -->
+    <div id="loader" class="loader-container">
+        <div class="loader-content">
+            <div class="loader-logo-wrapper">
+                <svg id="loader-svg" xmlns="http://www.w3.org/2000/svg" viewBox="-150 -150 800 800" class="loader-svg">
+                    <defs>
+                        <!-- Reflective 3D White Filter (Soft) -->
+                        <filter id="white-reflective-soft" x="-50%" y="-50%" width="200%" height="200%">
+                            <feGaussianBlur in="SourceAlpha" stdDeviation="2.0" result="bump" />
+                            <feSpecularLighting in="bump" surfaceScale="5.0" specularConstant="1.8" specularExponent="42" lighting-color="#ffffff" result="specular">
+                                <feDistantLight azimuth="225" elevation="55">
+                                    <animate attributeName="azimuth" values="0;360" dur="5.6s" repeatCount="indefinite" />
+                                </feDistantLight>
+                            </feSpecularLighting>
+                            <feComposite in="specular" in2="SourceAlpha" operator="in" result="highlight" />
+                            <feComposite in="SourceGraphic" in2="highlight" operator="arithmetic" k2="1" k3="1.2" result="litGraphic" />
+                            <feGaussianBlur in="litGraphic" stdDeviation="8" result="blur" />
+                            <feMerge>
+                                <feMergeNode in="blur" />
+                                <feMergeNode in="litGraphic" />
+                            </feMerge>
+                        </filter>
+                        
+                        <!-- Reflective 3D White Filter (Intense) -->
+                        <filter id="white-reflective-intense" x="-100%" y="-100%" width="300%" height="300%">
+                            <feGaussianBlur in="SourceAlpha" stdDeviation="2.4" result="bump" />
+                            <feSpecularLighting in="bump" surfaceScale="6.0" specularConstant="2.4" specularExponent="48" lighting-color="#ffffff" result="specular">
+                                <feDistantLight azimuth="135" elevation="50">
+                                    <animate attributeName="azimuth" values="360;0" dur="5.6s" repeatCount="indefinite" />
+                                </feDistantLight>
+                            </feSpecularLighting>
+                            <feComposite in="specular" in2="SourceAlpha" operator="in" result="highlight" />
+                            <feComposite in="SourceGraphic" in2="highlight" operator="arithmetic" k2="1" k3="1.5" result="litGraphic" />
+                            <feGaussianBlur in="litGraphic" stdDeviation="14" result="blur1" />
+                            <feGaussianBlur in="litGraphic" stdDeviation="35" result="blur2" />
+                            <feMerge>
+                                <feMergeNode in="blur2" />
+                                <feMergeNode in="blur1" />
+                                <feMergeNode in="litGraphic" />
+                            </feMerge>
+                        </filter>
+                    </defs>
+
+                    <!-- Background Outlines (tangent at bottom Y=450) -->
+                    <circle class="bg-outline" cx="250" cy="250" r="200" />
+                    <circle class="bg-outline" cx="250" cy="310" r="140" />
+                    <circle class="bg-outline" cx="250" cy="370" r="80" />
+
+                    <!-- Symmetrical Liquid White Flow Paths (emerges from bottom center) -->
+                    <!-- Outer concentric circle -->
+                    <path class="glow-energy outer-l" d="M 250 450 A 200 200 0 0 0 250 50" />
+                    <path class="glow-energy outer-r" d="M 250 450 A 200 200 0 0 1 250 50" />
+
+                    <!-- Middle concentric circle -->
+                    <path class="glow-energy middle-l" d="M 250 450 A 140 140 0 0 0 250 170" />
+                    <path class="glow-energy middle-r" d="M 250 450 A 140 140 0 0 1 250 170" />
+
+                    <!-- Inner circle (intense bloom and thicker stroke) -->
+                    <path class="glow-energy-intense inner-l" d="M 250 450 A 80 80 0 0 0 250 290" />
+                    <path class="glow-energy-intense inner-r" d="M 250 450 A 80 80 0 0 1 250 290" />
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Hero Container -->
+    <section class="hero-container" id="hero">
+        <!-- WebGL Canvas for 3D Parallax -->
+        <div class="canvas-wrapper">
+            <canvas id="parallax-canvas"></canvas>
+            <!-- Background Fallback Image (for mobile or WebGL disabled) -->
+            <div class="fallback-background"></div>
+        </div>
+
+        <!-- Glassmorphic Vignette & Shadow Overlays for Depth -->
+        <div class="vignette-overlay"></div>
+        <div class="gradient-overlay-bottom"></div>
+
+        <!-- UI Elements Layer -->
+        <div class="hero-content">
+            <header class="hero-header">
+                <span class="header-subtitle">COMING SOON</span>
+                <!-- Glassmorphic Audio Toggle Button -->
+                <button id="sound-toggle" class="sound-button" aria-label="Toggle ambient music">
+                    <span class="sound-bar bar-1"></span>
+                    <span class="sound-bar bar-2"></span>
+                    <span class="sound-bar bar-3"></span>
+                    <span class="sound-bar bar-4"></span>
+                </button>
+            </header>
+            
+            <main class="hero-main">
+                <h1 class="center-title" id="title-text">Flowing Soon</h1>
+            </main>
+            
+            <footer class="hero-footer">
+                <div class="logo-wrapper">
+                    <img src="assets/logo.png" alt="Labyrinth Logo" class="labyrinth-logo" id="logo-img">
+                </div>
+            </footer>
+        </div>
+    </section>
+
+    <!-- Main JavaScript Logic -->
+    <script src="main.js" defer></script>
+</body>
+</html>
